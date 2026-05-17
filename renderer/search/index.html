@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>moe</title>
+  <link rel="stylesheet" href="search.css">
+</head>
+<body>
+  <div class="search-container">
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">&#128269;</span>
+        <div class="input-field">
+          <div class="input-layer">
+            <span id="inputGhost" class="input-ghost"></span><span id="inputHint" class="input-hint"></span>
+          </div>
+          <input id="searchInput" type="text" placeholder="搜索收藏..." autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </div>
+    <div id="results" class="results"></div>
+  </div>
+  <script src="search.js"></script>
+</body>
+</html>

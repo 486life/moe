@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>moe - 管理</title>
+  <link rel="stylesheet" href="manage.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="sidebar">
+      <div class="logo">moe</div>
+      <div class="nav-items">
+        <div class="nav-item active" data-page="bookmarks">收藏管理</div>
+        <div class="nav-item" data-page="settings">设置</div>
+      </div>
+    </nav>
+    <main class="content">
+      <div id="page-bookmarks" class="page active">
+        <div class="page-header">
+          <h2>收藏管理</h2>
+          <button id="btnAdd" class="btn btn-primary">+ 添加收藏</button>
+        </div>
+        <div class="filters">
+          <select id="filterType">
+            <option value="">全部类型</option>
+            <option value="url">网页</option>
+            <option value="folder">目录</option>
+            <option value="app">应用</option>
+          </select>
+          <select id="filterTag">
+            <option value="">全部标签</option>
+          </select>
+        </div>
+        <div id="itemList" class="item-list"></div>
+      </div>
+      <div id="page-settings" class="page">
+        <div class="page-header"><h2>设置</h2></div>
+        <div class="setting-group">
+          <label class="setting-label">全局快捷键</label>
+          <div class="hotkey-input-wrap">
+            <input id="hotkeyInput" type="text" readonly placeholder="点击此处录入新快捷键">
+            <button id="btnResetHotkey" class="btn btn-sm">重置</button>
+          </div>
+          <p class="setting-hint">点击输入框后按下新的快捷键组合</p>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">开机自启动</label>
+          <label class="toggle-wrap">
+            <input id="autoStartToggle" type="checkbox">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">开机时自动启动 moe</span>
+          </label>
+        </div>
+      </div>
+      <div id="editDialog" class="dialog-overlay" style="display:none;">
+        <div class="dialog">
+          <h3 id="dialogTitle">添加收藏</h3>
+          <div class="form-group">
+            <label>类型</label>
+            <select id="editType">
+              <option value="url">网页</option>
+              <option value="folder">目录</option>
+              <option value="app">应用</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>标题</label>
+            <input id="editTitle" type="text" placeholder="输入标题">
+          </div>
+          <div class="form-group">
+            <label>地址</label>
+            <div class="input-with-btn">
+              <input id="editUrl" type="text" placeholder="网址 / 路径">
+              <button id="btnBrowse" class="btn btn-sm">浏览</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>标签（逗号分隔）</label>
+            <input id="editTags" type="text" placeholder="标签1, 标签2">
+          </div>
+          <div class="dialog-actions">
+            <button id="btnCancel" class="btn">取消</button>
+            <button id="btnSave" class="btn btn-primary">保存</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="manage.js"></script>
+</body>
+</html>
